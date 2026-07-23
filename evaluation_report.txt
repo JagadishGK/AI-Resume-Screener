@@ -1,0 +1,54 @@
+============================================================
+  AI RESUME SCREENER — PIPELINE EVALUATION REPORT
+============================================================
+  Dataset        : IT_Resumes (Mehyaar/Annotated_NER_PDF_Resumes)
+  Total files    : 421
+  Train split    : 336 files (80%)
+  Test split     : 85 files (20%)
+  Files evaluated: 85
+
+------------------------------------------------------------
+  LAYER-BY-LAYER RESULTS
+------------------------------------------------------------
+
+  [GAZETTEER]
+    True Positives  : 4646
+    False Positives : 0
+    False Negatives : 9
+    Precision       : 1.0000  (100.0%)
+    Recall          : 0.9981  (99.8%)
+    F1 Score        : 0.9990  (99.9%)
+
+  [SPACY]
+    True Positives  : 490
+    False Positives : 1257
+    False Negatives : 4165
+    Precision       : 0.2805  (28.1%)
+    Recall          : 0.1053  (10.5%)
+    F1 Score        : 0.1531  (15.3%)
+
+  [COMBINED]
+    True Positives  : 4646
+    False Positives : 1257
+    False Negatives : 9
+    Precision       : 0.7871  (78.7%)
+    Recall          : 0.9981  (99.8%)
+    F1 Score        : 0.8801  (88.0%)
+
+------------------------------------------------------------
+  COMBINED PIPELINE RECALL (per resume)
+------------------------------------------------------------
+    Average recall  : 99.8%
+    Min recall      : 96.8%
+    Max recall      : 100.0%
+    Resumes > 70%   : 85
+    Resumes > 50%   : 85
+
+------------------------------------------------------------
+  INTERPRETATION
+------------------------------------------------------------
+  Gazetteer alone  = high precision (exact matches only)
+  spaCy alone      = broader coverage via entity recognition
+  Combined         = best recall with acceptable precision
+  S-BERT layer catches remaining semantic matches at runtime.
+============================================================
